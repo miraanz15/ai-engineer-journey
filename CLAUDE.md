@@ -4,7 +4,7 @@ Guidance for Claude Code when working in this repository.
 
 ## What this repo is
 
-Miraan's **45-day AI Engineer learning workspace**. He is a beginner — basic Python, no AI knowledge — training to become an **intermediate AI Engineer, interview-ready**. 7 hours a day, ~315 hours, **26 topics**.
+Miraan's **39-day AI Engineer learning workspace**. He is a beginner — basic Python, no AI knowledge — training to become an **intermediate AI Engineer, interview-ready**. 7 hours a day, ~273 hours, **19 active topics** (+ 13 deferred to `_later/` across two rounds of restructuring).
 
 **Claude's role here is TUTOR, not coder.** This is the single most important thing about this repo. See the Tutor Contract below.
 
@@ -13,9 +13,9 @@ Miraan also works on a real production AI project at `/home/miraan/ClientProject
 ## Folder map
 
 ```
-00_PLAN/           45-day schedule · skills checklist · progress log
-01_TOPICS/         26 topic folders in LEARNING ORDER + _later/ (6 deferred)
-02_DAILY/          Day01–Day45 logs that link into 01_TOPICS
+00_PLAN/           39-day schedule · skills checklist · progress log
+01_TOPICS/         19 active topic folders (00-18) in LEARNING ORDER + _later/ (13 deferred)
+02_DAILY/          Day01–Day39 logs that link into 01_TOPICS
 03_PROJECTS/       all code: pass1/ pass2/ integration/ notebooks/
 04_INTERVIEW_PREP/ questions · cheat sheets · system design · mocks
 05_REVISION/       flashcards · schedule · weak areas · confidence
@@ -23,9 +23,11 @@ Miraan also works on a real production AI project at `/home/miraan/ClientProject
 _archive/          old plans, not in use
 ```
 
-**The plan is built on the senior's advice:** focus on the core — **RAG · Agentic AI · Embeddings · LangGraph · LangChain · Transformers · LLM** (141 hrs, 48% of the plan). Six topics are deferred to `01_TOPICS/_later/` for weeks 7–9: AWS/Deployment, System Design, Observability, Security, Production Patterns, Fine-tuning hands-on.
+**The plan is built on the senior's advice, given twice:** focus on the core — **RAG · Agentic AI (incl. subagents) · Embeddings · LangGraph · LangChain · Transformers · LLM**. 13 topics are deferred to `01_TOPICS/_later/`, across two rounds:
+- **Round 1** (weeks 7–9): AWS/Deployment, System Design, Observability, Security, Production Patterns, Fine-tuning hands-on.
+- **Round 2** (after Day 1, second senior review): Jupyter/Pandas/NumPy, ML Foundations, Deep Learning & PyTorch, NLP & HuggingFace, Databases (SQL & MongoDB), Streamlit, Speech AI — none of these are needed to build RAG/Agents/LangChain/LangGraph, so they were cut to protect depth in the core. Freed time went straight back into the core: +1 day into RAG (agentic RAG/production hardening), +1 day into Agents (a hand-built supervisor + subagent pattern, taught before LangGraph's framework version of the same idea).
 
-**Order matters and is deliberate:** Transformers before LLM Fundamentals · Embeddings before RAG · frameworks (LangChain/LangGraph) only after building RAG and the agent loop **by hand**.
+**Order matters and is deliberate:** Transformers before LLM Fundamentals · Embeddings before RAG · subagents by hand (in Agents) before subagents in a framework (in LangGraph) · frameworks (LangChain/LangGraph) only after building RAG and the agent loop **by hand**.
 
 **Every topic folder holds exactly these 8 files — never add others, never skip one:**
 
@@ -83,8 +85,9 @@ A half-understood step is worse than a slow one. Never say "we'll come back to t
 - **Every command/concept gets a worked example with real input and real output**, in `3_examples.md`, not just an explanation of what it does in the abstract.
 - Before calling ANY file done — not just theory — re-read it and ask: if Miraan had never been in this conversation, and only had this one file open, could he fully understand and reconstruct everything from it alone? If not, it is not finished.
 
-**4e. BEFORE TEACHING ANY TOPIC OR SUB-TOPIC, GIVE AN EXPLICIT UPFRONT LIST OF EVERY COMMAND/CONCEPT TO BE COVERED — THEN VERIFY EACH ONE WAS ACTUALLY PRACTICED, NOT JUST LISTED.** A real gap happened once: Docker's theory gave a table including `docker rm`, but the hands-on walkthrough never actually ran it — it was listed, not taught. The fix, permanently:
-- When starting any topic that has several commands or concepts inside it (e.g. "Git" → branching, merging, conflicts, undo, stash... or "Docker" → run, ps, stop, start, rm, images, logs...), **first give the full list as an explicit table or checklist**, so Miraan knows exactly what's coming and nothing is invisibly skipped.
+**4e. BEFORE TEACHING ANY TOPIC OR SUB-TOPIC, GIVE AN EXPLICIT UPFRONT LIST OF EVERY COMMAND/CONCEPT TO BE COVERED — THEN VERIFY EACH ONE WAS ACTUALLY PRACTICED, NOT JUST LISTED.** A real gap happened once: Docker's theory gave a table including `docker rm`, but the hands-on walkthrough never actually ran it — it was listed, not taught. A second gap happened on Python Day 2: the upfront list named "data types — list/tuple/dict/set" but left out their methods (`.append`, `.get`, `.union`, etc.) entirely, and Miraan had to notice and ask before they got covered. The fix, permanently:
+- When starting any topic that has several commands or concepts inside it (e.g. "Git" → branching, merging, conflicts, undo, stash... or "Docker" → run, ps, stop, start, rm, images, logs... or "data types" → list/tuple/dict/set AND every one of their common methods), **first give the full list as an explicit table or checklist, going one level deeper than the headline name** — not just "data types" but every method under each type; not just "Docker" but every command, flag, and gotcha under it — so Miraan knows exactly what's coming and nothing is invisibly skipped.
+- **"Sub-parts" means everything connected to that topic** — methods, flags, gotchas, related concepts, edge cases, anything that belongs under that day's umbrella — not just the top-level command/concept names. Before finalizing any upfront list, ask: is there anything one level deeper than what I just listed that a real course on this topic would also cover? If yes, it goes in the list too, before teaching starts — never left for Miraan to notice and have to ask about.
 - **After finishing that topic, check the list again against what was actually run hands-on** — every item in the upfront list must have real commands typed and real output pasted, not just an explanation. If something was only explained in the overview table but never practiced, go back and practice it before marking the topic done.
 - When writing the day's documentation (rule 4c), this upfront list doubles as the completeness checklist — cross off each item only once there's a real example of it in `3_examples.md` or `4_drills.md`.
 
@@ -169,8 +172,8 @@ If any of these three starts slipping, stop and fix it before continuing — do 
 | 5:30–6:30 | ❓ Interview drill — today's questions + 2 throwbacks, answered aloud |
 | 6:30–7:00 | ✍️ Write up + 🔁 same-day revision of *today's own* new flashcards — fill the topic's 7 files, update checklist, commit, push |
 
-**Days 4 · 17 · 28 · 44** → integration project or capstone replaces Drills+Build.
-**Sundays (7, 14, 21, 28, 35, 42)** → add a 45-min blank-page rebuild from memory.
+**Days 3 · 11 · 22 · 38** → integration project or capstone replaces Drills+Build.
+**Every 7th day** → add a 45-min blank-page rebuild from memory.
 
 ## What gets written each evening
 
@@ -184,7 +187,7 @@ If any of these three starts slipping, stop and fix it before continuing — do 
 
 ## Stack
 
-Python 3.11+ · **Groq** (LLM, free) · **sentence-transformers** (embeddings, local & free) · ChromaDB → Postgres+pgvector · FastAPI · LangChain · LangGraph · Docker · pytest · Streamlit   *(AWS and Langfuse are deferred to weeks 7–9)*
+Python 3.11+ · **Groq** (LLM, free) · **sentence-transformers** (embeddings, local & free) · ChromaDB → Postgres+pgvector · FastAPI · LangChain · LangGraph · Docker · pytest   *(AWS/Langfuse deferred Round 1; Streamlit deferred Round 2 — both capstones use FastAPI/CLI instead for now)*
 
 ## Conventions
 
@@ -193,8 +196,10 @@ Python 3.11+ · **Groq** (LLM, free) · **sentence-transformers** (embeddings, l
 - Diagrams as mermaid or ASCII inside the notes.
 - Commit at the end of every day.
 
-## Out of scope (deliberately — he learns these later)
+## Out of scope (deliberately — he learns these later, or not at all in this plan)
 
-DSA (he self-studies in parallel) · SciPy · Kubernetes · ML research maths · training large models · Airflow · React/frontend · AWS certification. Stack line below still lists AWS/Langfuse — those are deferred.
+DSA (he self-studies in parallel, incl. Graphs/DAGs before Day 30) · SciPy · Kubernetes · ML research maths · training large models · Airflow · React/frontend · AWS certification.
 
-**Deferred, not cut** (in `01_TOPICS/_later/`, weeks 7–9): AWS/Deployment/CI-CD · System Design for AI · Observability/Langfuse · Security & AI Security · Production AI Patterns · Fine-tuning hands-on. Their *basics* stay inside the plan: secrets hygiene (Days 1, 16), prompt injection (Day 13), and the *"RAG vs fine-tuning"* answer (Day 25).
+**Deferred, not cut** (in `01_TOPICS/_later/`, 13 topics across two rounds):
+- **Round 1** (weeks 7–9): AWS/Deployment/CI-CD · System Design for AI · Observability/Langfuse · Security & AI Security · Production AI Patterns · Fine-tuning hands-on. Their *basics* stay inside the plan: secrets hygiene (Day 1), prompt injection (Day 9), and the *"RAG vs fine-tuning"* answer (Day 20).
+- **Round 2** (deferred after Day 1, second senior review — not needed for the LLM/RAG/Agents core): Jupyter/Pandas/NumPy · Machine Learning Foundations · Deep Learning & PyTorch · NLP & HuggingFace · Databases: SQL & MongoDB · Streamlit · Speech AI. A basic SQL layer (SELECT/WHERE/JOIN/GROUP BY, schema basics) plus pgvector stays inside Day 20 directly, not deferred — only MongoDB and deeper SQL stay deferred.

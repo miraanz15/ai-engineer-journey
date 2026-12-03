@@ -1,6 +1,6 @@
 # Topics Index
 
-**26 topics, in learning order. Every topic is learned twice — Level 1 (basics), then Level 2 (intermediate).**
+**19 active topics, in learning order (+ 13 deferred to `_later/`). Every topic is learned twice — Level 1 (basics), then Level 2 (intermediate).**
 
 Every folder has the same 8 files — learn the pattern once, never hunt for anything again.
 
@@ -11,37 +11,37 @@ README.md  ·  1_theory.md  ·  2_summary.md  ·  3_examples.md
 
 ---
 
-## ⭐ The Core Six — the destination
+## ⭐ The Core Seven — the destination
 
-| Topic | Hours | Why |
+| Topic | Days | Why |
 |---|---|---|
-| **15 · RAG** | **38** | 89% of JDs. The #1 skill. |
-| **17 · Agents + 20 · LangGraph** | **45** | Agentic jobs grew 280%; demand:supply 3.2:1 |
-| **07 · LLM Fundamentals** | **14** | Everything sits on this |
-| **06 · Transformers** | **14** | The "why" under LLMs |
-| **14 · Embeddings & Vector DBs** | **14** | 71% of JDs. RAG needs it. |
-| **19 · LangChain** | **16** | 82% of JDs |
+| **09 · RAG** | **8** | 89% of JDs. The #1 skill. |
+| **11 · Agents + 13 · LangGraph** | **10** | Agentic jobs grew 280%; demand:supply 3.2:1. Includes subagents, hand-built AND framework |
+| **03 · LLM Fundamentals** | **2** | Everything sits on this |
+| **02 · Transformers** | **2** | The "why" under LLMs |
+| **08 · Embeddings & Vector DBs** | **2** | 71% of JDs. RAG needs it. |
+| **12 · LangChain** | **2** | 82% of JDs |
 
-**141 hours = 45% of the plan.**
+**These stayed exactly as deep as before this restructuring — only the surrounding, less-asked topics were removed to protect this depth.**
 
 ---
 
 ## The learning order
 
 ```
-FOUNDATION      Git → Python → Pandas/NumPy
+FOUNDATION      Git → Python
      ↓
-HOW AI WORKS    ML → Deep Learning → NLP → ⭐ TRANSFORMERS
+HOW LLMs WORK   ⭐ TRANSFORMERS
      ↓
 LLM CORE        ⭐ LLM Fundamentals → APIs → Prompting → Structured Output
      ↓
-DATA LAYER      Databases → Doc Ingestion → Streamlit → ⭐ EMBEDDINGS
+DATA LAYER      Doc Ingestion → ⭐ EMBEDDINGS
      ↓
-⭐⭐⭐ RAG       7 days — the #1 skill
+⭐⭐⭐ RAG       8 days — the #1 skill
      ↓
-⭐⭐⭐ AGENTS    5 days
+⭐⭐⭐ AGENTS    5 days — incl. a hand-built subagent/supervisor pattern
      ↓
-FRAMEWORKS      LangChain → ⭐ LangGraph → MCP
+FRAMEWORKS      LangChain → ⭐ LangGraph (incl. subagents, the framework version) → MCP
      ↓
 MEASURE & SHIP  Evals → FastAPI → Testing → Docker → Git for Teams
 ```
@@ -49,62 +49,68 @@ MEASURE & SHIP  Evals → FastAPI → Testing → Docker → Git for Teams
 **Why this order:**
 1. **Transformers before LLM Fundamentals** — can't understand context windows or temperature without knowing what's underneath
 2. **Embeddings before RAG** — RAG is "embed, retrieve, stuff into a prompt." Learning it without embeddings is memorising
-3. **Frameworks last** — build RAG and the agent loop by hand first, so LangChain is a convenience, not magic
+3. **Subagents by hand before subagents in LangGraph** — Agents Day 27 builds a supervisor + subagent pattern with no framework at all, so LangGraph Day 32's version is recognized as a convenience, not new magic
+4. **Frameworks last** — build RAG and the agent loop by hand first, so LangChain is a convenience, not magic
 
 ---
 
-## All 26 topics — both levels, every one
+## All 19 active topics — both levels, every one
 
-| # | Topic | **L1 (basics)** | **L2 (intermediate)** | Hrs |
+| # | Topic | **L1 (basics)** | **L2 (intermediate)** | Days |
 |---|---|---|---|---|
 | | **PHASE 1 — FOUNDATION** | | | |
-| 00 | Environment, Git & GitHub | Day 1 — solo Git | Day 43 — teams, PRs, rebase | 8 |
-| 01 | Python for AI | Day 2 | Day 42 — async, DI, testability | 7 |
-| 02 | Jupyter, Pandas & NumPy | Day 3 | Day 40 — analysing eval results | 7 |
-| | **PHASE 2 — HOW AI WORKS** | | | |
-| 03 | ML Foundations | Day 5 — concepts | Day 6 — feature eng, tuning, imbalanced data | 14 |
-| 04 | Deep Learning & PyTorch | Day 7 — training loop | Day 8 — optimizers, **transfer learning** | 14 |
-| 05 | NLP & HuggingFace | Day 9 | Day 11 | 7 |
-| 06 | ⭐ **Transformers** | Day 10 — architecture | Day 11 — attention & internals | **14** |
+| 00 | Environment, Git & GitHub | Day 1 — solo Git | Day 37 — teams, PRs, rebase | 1 + partial |
+| 01 | Python for AI | Day 2 | Day 36 — async, DI, testability | 1 + partial |
+| | **PHASE 2 — HOW LLMs WORK** | | | |
+| 02 | ⭐ **Transformers** | Day 4 — architecture | Day 5 — attention & internals | **2** |
 | | **PHASE 3 — LLM CORE** | | | |
-| 07 | ⭐ **LLM Fundamentals** | Day 13 | Day 21 — routing, caching, budgets | **14** |
-| 08 | APIs, HTTP & Postman | Day 14 | Day 42 | 7 |
-| 09 | Prompt Engineering | Day 15 | Day 21 — prompt modules, A/B | 11 |
-| 10 | Structured Output | Day 16 | Day 21 | 7 |
+| 03 | ⭐ **LLM Fundamentals** | Day 7 | Day 14 — routing, caching, budgets | **2 (incl. shared)** |
+| 04 | APIs, HTTP & Postman | Day 8 | Day 36 | 1 + partial |
+| 05 | Prompt Engineering | Day 9 | Day 14 — prompt modules, A/B | 2 (incl. shared) |
+| 06 | Structured Output | Day 10 | Day 14 | 1 + partial |
 | | **PHASE 4 — DATA LAYER** | | | |
-| 11 | Databases: SQL & MongoDB | Day 18 | Day 27 — pgvector | 6 |
-| 12 | Document Ingestion | Day 19 | Day 27 — incremental re-indexing | 4 |
-| 13 | Streamlit | Day 19 — widgets, session_state | Day 24 — streaming, upload, multipage | 5 |
-| 14 | ⭐ **Embeddings & Vector DBs** | Day 20 | Day 21 — HNSW, ANN tuning | **14** |
+| 07 | Document Ingestion | Day 12 | Day 20 — incremental re-indexing | 1 + partial |
+| 08 | ⭐ **Embeddings & Vector DBs** | Day 13 | Day 14 — HNSW, ANN tuning | **2 (incl. shared)** |
 | | **PHASE 5 — RAG** | | | |
-| 15 | ⭐⭐⭐ **RAG** | Days 22–24 | Days 26–27 — hybrid, rerank, agentic | **38** |
+| 09 | ⭐⭐⭐ **RAG** | Days 15–17 | Days 19–21 — hybrid, rerank, agentic | **8** |
 | | **PHASE 6 — AGENTS** | | | |
-| 16 | Tools & Function Calling | Day 29 | Days 36–38 — tools inside agents | 8 |
-| 17 | ⭐⭐⭐ **Agents & Agentic AI** | Days 30–31 | Day 32 — planning, context engineering | **24** |
-| 18 | Speech AI | Day 33 — Whisper, TTS | Day 33 — streaming, VAD, latency | 5 |
+| 10 | Tools & Function Calling | Day 23 | Days 32 — tools inside agents | 1 + partial |
+| 11 | ⭐⭐⭐ **Agents & Agentic AI** | Days 24–25 | Days 26–27 — planning, context, **hand-built subagents** | **5 (incl. Tools)** |
 | | **PHASE 7 — FRAMEWORKS** | | | |
-| 19 | **LangChain** | Day 34 — LCEL | Day 35 — retrievers, tools, callbacks | **16** |
-| 20 | ⭐⭐ **LangGraph & Multi-Agent** | Day 36 — state, cycles | Days 37–38 — HITL, **subagents** | **21** |
-| 21 | MCP | Day 39 — a simple server | Day 39 — resources, prompts, auth | 5 |
+| 12 | **LangChain** | Day 28 — LCEL | Day 29 — retrievers, tools, callbacks | **2** |
+| 13 | ⭐⭐ **LangGraph & Multi-Agent** | Day 30 — state, cycles | Days 31–32 — HITL, **subagents (framework)** | **3** |
+| 14 | MCP | Day 33 — a simple server | Day 33 — resources, prompts, auth | 1 |
 | | **PHASE 8 — MEASURE & SHIP** | | | |
-| 22 | ⭐ **Evals** | Day 25 — golden dataset | Day 40 — RAGAS, LLM-judge, agent evals | 9 |
-| 23 | FastAPI & Flask | Day 41 — routes, Pydantic | Day 42 — async, DI, SSE, Flask | 14 |
-| 24 | Testing | Day 16 | Day 42 — mocking the LLM | 6 |
-| 25 | Docker | Day 1 — concept | Day 43 — Dockerfile, compose | 8 |
+| 15 | ⭐ **Evals** | Day 18 — golden dataset | Day 34 — RAGAS, LLM-judge, agent evals | 2 |
+| 16 | FastAPI & Flask | Day 35 — routes, Pydantic | Day 36 — async, DI, SSE, Flask | 2 |
+| 17 | Testing | Day 10 | Day 36 — mocking the LLM | 1 + partial |
+| 18 | Docker | Day 1 — concept | Day 37 — Dockerfile, compose | 1 + partial |
 
-**~315 hours over 45 days.**
+**~273 hours over 39 days.**
 
 ---
 
-## 🚩 Deferred — `_later/`
+## 🚩 Deferred — `_later/` (13 topics, two rounds)
 
-Six topics moved out, **not deleted**. These are my second 6 weeks.
+Not deleted — my second 6+ weeks.
 
+### Round 1 — deployment-adjacent
 | Topic | Hrs | Learn it |
 |---|---|---|
-| AWS · Deployment · CI/CD | 15 | Right after Day 45 — highest-value deferred item |
+| AWS · Deployment · CI/CD | 15 | Right after Day 39 — highest-value deferred item |
 | System Design for AI | 11 | Week 7–8, before serious interviewing |
-| Security & AI Security | 6 | Week 8 *(basics stay in Days 1, 15, 18)* |
+| Security & AI Security | 6 | Week 8 *(basics stay in Days 1, 9)* |
 | Production AI Patterns | 4 | Week 8 |
 | Observability (Langfuse) | 3 | Week 7 |
-| Fine-tuning / LoRA hands-on | 1 | Week 9+ *(the "RAG vs fine-tuning" answer stays in Day 27)* |
+| Fine-tuning / LoRA hands-on | 1 | Week 9+ *(the "RAG vs fine-tuning" answer stays in Day 20)* |
+
+### Round 2 — foundational ML/data topics, removed on senior's second review
+| Topic | Hrs | Learn it |
+|---|---|---|
+| Jupyter, Pandas & NumPy | 7 | Whenever a future topic needs it |
+| Machine Learning Foundations | 14 | Week 7+, if targeting ML-generalist roles too |
+| Deep Learning & PyTorch | 14 | Week 7+ |
+| NLP & HuggingFace | 7 | Week 7+ |
+| Databases: SQL & MongoDB | 7 | Week 7+ *(minimal SQL for pgvector already taught inside RAG Day 20)* |
+| Streamlit | 3 | Week 7+ *(capstones use FastAPI/CLI instead for now)* |
+| Speech AI | 7 | Week 7+ *(ScreenerAI's real use case — picked up as soon as capacity allows)* |

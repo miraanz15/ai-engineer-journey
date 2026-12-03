@@ -4,7 +4,7 @@
 |---|---|
 | **Topic number** | 00 |
 | **Level 1 (basics)** | Day 1 — Git for working alone |
-| **Level 2 (deeper)** | Day 43 — Git for teams & organisations |
+| **Level 2 (deeper)** | Day 37 — Git for teams & organisations |
 | **Total hours** | 8 |
 | **Why it matters** | every job — assumed, never optional |
 | **Learn after** | `none — this is the starting point` |

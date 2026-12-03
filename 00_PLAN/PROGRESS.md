@@ -10,51 +10,45 @@ One row per day. Fill in at 6:30pm before committing.
 
 | Day | Date | Topic | Hours | Drill score | Confidence | Blockers / notes |
 |---|---|---|---|---|---|---|
-| 1 | | Environment · Git L1 · Docker concept | | | | |
+| 1 | 2026-11-16 | Environment · Git L1 · Docker concept | | | | Restarted from scratch this session (local git + GitHub repo both wiped and rebuilt); documentation rewritten to full exhaustive two-layer standard (rule 4g) |
 | 2 | | Python L1 | | | | |
-| 3 | | Pandas/NumPy L1 · Jupyter | | | | |
-| 4 | | 🔁 Review + Integration 1 + Mock #1 | | | | |
-| 5 | | ML Foundations L1 | | | | |
-| 6 | | ML Foundations L2 | | | | |
-| 7 | | Deep Learning L1 | | | | |
-| 8 | | Deep Learning L2 — transfer learning | | | | |
-| 9 | | NLP & HuggingFace L1 | | | | |
-| 10 | | ⭐ Transformers L1 — architecture | | | | |
-| 11 | | ⭐ Transformers L2 + NLP L2 | | | | |
-| 12 | | 🔁 Review + Mock #2 | | | | |
-| 13 | | ⭐ LLM Fundamentals L1 | | | | |
-| 14 | | APIs · HTTP · Postman L1 · Groq | | | | |
-| 15 | | Prompt Engineering L1 | | | | |
-| 16 | | Structured Output L1 + Testing L1 | | | | |
-| 17 | | 🔁 Review + Integration 2 + Mock #3 | | | | |
-| 18 | | Databases L1 — SQL + MongoDB | | | | |
-| 19 | | Doc Ingestion L1 + Streamlit L1 | | | | |
-| 20 | | ⭐ Embeddings & Vector DBs L1 | | | | |
-| 21 | | ⭐ Embeddings L2 + LLM L2 + Prompting L2 | | | | |
-| 22 | | ⭐⭐⭐ RAG L1 Pt1 — pipeline | | | | |
-| 23 | | ⭐⭐⭐ RAG L1 Pt2 — chunking | | | | |
-| 24 | | ⭐⭐⭐ RAG L1 Pt3 — citations + Streamlit L2 | | | | |
-| 25 | | ⭐ Evals L1 | | | | |
-| 26 | | ⭐⭐⭐ RAG L2 Pt1 — hybrid + rerank | | | | |
-| 27 | | ⭐⭐⭐ RAG L2 Pt2 + pgvector + DocIngest L2 | | | | |
-| 28 | | 🏆 CAPSTONE 1 DocBrain + Mock #4 | | | | |
-| 29 | | Tools & Function Calling L1 | | | | |
-| 30 | | ⭐⭐⭐ Agents L1 Pt1 — ReAct loop | | | | |
-| 31 | | ⭐⭐⭐ Agents L1 Pt2 — memory & cost | | | | |
-| 32 | | ⭐⭐⭐ Agents L2 — planning & context | | | | |
-| 33 | | Speech AI L1 + L2 | | | | |
-| 34 | | LangChain L1 — LCEL | | | | |
-| 35 | | LangChain L2 — retrievers & tools | | | | |
-| 36 | | ⭐⭐ LangGraph L1 — state & cycles | | | | |
-| 37 | | ⭐⭐ LangGraph L2 Pt1 — HITL & self-correction | | | | |
-| 38 | | ⭐⭐ LangGraph L2 Pt2 — subagents | | | | |
-| 39 | | MCP L1 + L2 + Mock #5 | | | | |
-| 40 | | ⭐ Evals L2 + Pandas L2 | | | | |
-| 41 | | FastAPI L1 | | | | |
-| 42 | | FastAPI L2 + Flask + Testing L2 + Python L2 | | | | |
-| 43 | | Docker L2 + Git L2 (teams) | | | | |
-| 44 | | 🏆 CAPSTONE 2 ScreenerAI-Lite | | | | |
-| 45 | | Mock #6 #7 #8 + portfolio | | | | |
+| 3 | | 🔁 Review + Integration 1 + Mock #1 | | | | |
+| 4 | | ⭐ Transformers L1 — architecture | | | | |
+| 5 | | ⭐ Transformers L2 — internals & real model | | | | |
+| 6 | | 🔁 Review + Mock #2 | | | | |
+| 7 | | ⭐ LLM Fundamentals L1 | | | | |
+| 8 | | APIs · HTTP · Postman L1 · Groq | | | | |
+| 9 | | Prompt Engineering L1 | | | | |
+| 10 | | Structured Output L1 + Testing L1 | | | | |
+| 11 | | 🔁 Review + Integration 2 + Mock #3 | | | | |
+| 12 | | Doc Ingestion L1 (no Streamlit yet) | | | | |
+| 13 | | ⭐ Embeddings & Vector DBs L1 | | | | |
+| 14 | | ⭐ Embeddings L2 + LLM L2 + Prompting L2 + Structured L2 | | | | |
+| 15 | | ⭐⭐⭐ RAG L1 Pt1 — pipeline | | | | |
+| 16 | | ⭐⭐⭐ RAG L1 Pt2 — chunking | | | | |
+| 17 | | ⭐⭐⭐ RAG L1 Pt3 — citations + grounding (no Streamlit) | | | | |
+| 18 | | ⭐ Evals L1 | | | | |
+| 19 | | ⭐⭐⭐ RAG L2 Pt1 — hybrid + rerank | | | | |
+| 20 | | ⭐⭐⭐ RAG L2 Pt2 — pgvector · RAG vs fine-tuning | | | | |
+| 21 | | 🆕 ⭐⭐⭐ RAG L2 Pt3 — agentic RAG & production hardening | | | | |
+| 22 | | 🏆 CAPSTONE 1 DocBrain + Mock #4 | | | | |
+| 23 | | Tools & Function Calling L1 | | | | |
+| 24 | | ⭐⭐⭐ Agents L1 Pt1 — ReAct loop | | | | |
+| 25 | | ⭐⭐⭐ Agents L1 Pt2 — memory & cost | | | | |
+| 26 | | ⭐⭐⭐ Agents L2 — planning & context | | | | |
+| 27 | | 🆕 ⭐⭐⭐ Agents — hand-built supervisor + subagents | | | | |
+| 28 | | LangChain L1 — LCEL | | | | |
+| 29 | | LangChain L2 — retrievers & tools | | | | |
+| 30 | | ⭐⭐ LangGraph L1 — state & cycles | | | | |
+| 31 | | ⭐⭐ LangGraph L2 Pt1 — HITL & self-correction | | | | |
+| 32 | | ⭐⭐ LangGraph L2 Pt2 — subagents (framework version) | | | | |
+| 33 | | MCP L1 + L2 + Mock #5 | | | | |
+| 34 | | ⭐ Evals L2 | | | | |
+| 35 | | FastAPI L1 | | | | |
+| 36 | | FastAPI L2 + Flask + Testing L2 + APIs L2 + Python L2 | | | | |
+| 37 | | Docker L2 + Git L2 (teams) | | | | |
+| 38 | | 🏆 CAPSTONE 2 ScreenerAI-Lite (no Whisper/TTS/Streamlit yet) | | | | |
+| 39 | | Mock #6 #7 #8 + portfolio | | | | |
 
 ---
 
@@ -62,16 +56,24 @@ One row per day. Fill in at 6:30pm before committing.
 
 | # | Day | Focus | Score | Weakest area |
 |---|---|---|---|---|
-| 1 | 4 | Python · Pandas · Git | | |
-| 2 | 12 | ML · Deep Learning · **Transformers** | | |
-| 3 | 17 | LLM · prompting · structured output | | |
-| 4 | 28 | **RAG end to end** + evals | | |
-| 5 | 39 | **Agents · LangGraph · subagents** | | |
-| 6 | 45 | Full technical sweep | | |
-| 7 | 45 | My capstones, defended | | |
-| 8 | 45 | Rapid fire — the core-six gate | | |
+| 1 | 3 | Python · Git | | |
+| 2 | 6 | **Transformers** | | |
+| 3 | 11 | LLM · prompting · structured output | | |
+| 4 | 22 | **RAG end to end** + evals | | |
+| 5 | 33 | **Agents · LangGraph · subagents (both versions)** | | |
+| 6 | 39 | Full technical sweep | | |
+| 7 | 39 | My capstones, defended | | |
+| 8 | 39 | Rapid fire — the core-seven gate | | |
 
-**Target: ≥70% by Day 28 · ≥80% by Day 45**
+**Target: ≥70% by Day 22 · ≥80% by Day 39**
+
+---
+
+## Plan changes log
+
+- **2026-11-16, mid-Day-1:** added rule 1b (two-layer explanation) and rule 8b (same-day revision) to `CLAUDE.md`.
+- **2026-11-16, end-of-Day-1:** added rule 4g (exhaustive documentation, every file, two-layer in writing) to `CLAUDE.md`; merged rule 8b into an active read-through of the day's own files instead of a separate flashcard-only pass.
+- **2026-11-16, after Day 1:** second senior review — removed Jupyter/Pandas/NumPy, ML Foundations, Deep Learning & PyTorch, NLP & HuggingFace, Databases (SQL & MongoDB), Streamlit, Speech AI to `_later/`. Plan shortened from 45 → 39 days. Freed time reinvested: +1 day into RAG (agentic RAG/production hardening), +1 day into Agents (hand-built supervisor + subagent pattern, before LangGraph teaches the framework version). Topic folders renumbered 00–18 in new learning order.
 
 ---
 
@@ -79,4 +81,4 @@ One row per day. Fill in at 6:30pm before committing.
 
 - Under 70% on a drill → slow down and re-teach. Never push on.
 - Never inflate a score. A soft score now is a failed interview later.
-- Anything still at confidence ≤3 by Day 39 gets extra time in Day 45 prep.
+- Anything still at confidence ≤3 by Day 33 gets extra time in Day 39 prep.

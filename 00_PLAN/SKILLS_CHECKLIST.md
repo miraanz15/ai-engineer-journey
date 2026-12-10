@@ -29,20 +29,20 @@
 - [x] Run MongoDB in Docker — pulled, ran detached, verified port mapping, stopped/started, confirmed same container ID survives restart; plus `rm`/`rm -f`, `images`/`rmi` (both safety refusals triggered on purpose), and `logs`
 
 ## 01 · Python for AI `Day 2`
-- [ ] Data types; list / tuple / dict / set — when to use each
-- [ ] Control flow; functions (`*args`, `**kwargs`, defaults)
-- [ ] ⭐ **DSA-useful builtins & string methods**: `map()`, `chr()`/`ord()`, `print(..., end="")`, `str.split()`/`str.split(sep)`, `str.join()`, `sorted()` + `sorted(key=..., reverse=...)`, `min()`/`max()` + with `key=`, `any()`/`all()`, `sum()`, slicing incl. reverse (`s[::-1]`), `.strip()`/`.replace()`/`.find()`/`.startswith()`/`.endswith()`, `.isdigit()`/`.isalpha()`/`.isupper()`/`.islower()`, tuple/multiple unpacking (`a, b = 1, 2`; `a, *rest = [1,2,3]`)
-- [ ] ⭐ **`collections` module (DSA workhorses)**: `Counter` (frequency counting), `defaultdict` (no KeyError on missing keys), `deque` (O(1) append/pop from both ends — used for BFS/sliding window)
-- [ ] ⭐ **Dict/list manipulation patterns for frequency-counting problems**: building a frequency dict by hand (`freq = {}`, `freq[key] = freq.get(key, 0) + 1`) vs `Counter`; list multiplication/repetition (`[x] * n` → `x` repeated `n` times, e.g. `[7] * 3` → `[7, 7, 7]`); `del` keyword — deleting a dict key (`del freq[key]`, raises `KeyError` if missing) vs deleting a list item by index (`del my_list[i]`); the nuance that `sorted(some_dict)` sorts and returns the **keys only** (as a list), leaving the dict itself unchanged — `sorted(some_dict.items())` is needed to sort by value instead
-- [ ] f-strings; list & dict comprehensions
-- [ ] Classes/OOP: `__init__`, `self`, methods, inheritance
-- [ ] Modules, imports, `if __name__ == "__main__"`
-- [ ] File I/O: `open`, `with`, `pathlib`; JSON `dumps`/`loads`
-- [ ] Exceptions: try/except/finally, `raise`, custom exception classes
-- [ ] Type hints: `str`, `list[str]`, `Optional`
-- [ ] ⭐ **Pydantic v2**: `BaseModel`, `Field`, validators, nested models
-- [ ] `logging` (never `print` in real code)
-- [ ] `argparse`; decorators (read-level); `os.getenv`
+- [x] Data types; list / tuple / dict / set — when to use each
+- [x] Control flow; functions (`*args`, `**kwargs`, defaults)
+- [x] ⭐ **DSA-useful builtins & string methods**: `map()`, `chr()`/`ord()`, `print(..., end="")`, `str.split()`/`str.split(sep)`, `str.join()`, `sorted()` + `sorted(key=..., reverse=...)`, `min()`/`max()` + with `key=`, `any()`/`all()`, `sum()`, slicing incl. reverse (`s[::-1]`), `.strip()`/`.replace()`/`.find()`/`.startswith()`/`.endswith()`, `.isdigit()`/`.isalpha()`/`.isupper()`/`.islower()`, tuple/multiple unpacking (`a, b = 1, 2`; `a, *rest = [1,2,3]`)
+- [x] ⭐ **`collections` module (DSA workhorses)**: `Counter` (frequency counting), `defaultdict` (no KeyError on missing keys), `deque` (O(1) append/pop from both ends — used for BFS/sliding window)
+- [x] ⭐ **Dict/list manipulation patterns for frequency-counting problems**: building a frequency dict by hand (`freq = {}`, `freq[key] = freq.get(key, 0) + 1`) vs `Counter`; list multiplication/repetition (`[x] * n` → `x` repeated `n` times, e.g. `[7] * 3` → `[7, 7, 7]`); `del` keyword — deleting a dict key (`del freq[key]`, raises `KeyError` if missing) vs deleting a list item by index (`del my_list[i]`); the nuance that `sorted(some_dict)` sorts and returns the **keys only** (as a list), leaving the dict itself unchanged — `sorted(some_dict.items())` is needed to sort by value instead
+- [x] f-strings; list & dict comprehensions
+- [x] Classes/OOP: `__init__`, `self`, methods, inheritance
+- [x] Modules, imports, `if __name__ == "__main__"`
+- [x] File I/O: `open`, `with`, `pathlib`; JSON `dumps`/`loads`
+- [x] Exceptions: try/except/finally, `raise`, custom exception classes
+- [x] Type hints: `str`, `list[str]`, `Optional`
+- [x] ⭐ **Pydantic v2**: `BaseModel`, `Field`, validators, nested models — full 19-item depth: BaseModel, coercion, required/optional, `Field()`, special types, List/Dict, `Annotated`, `@field_validator`/`@model_validator` (all modes), `@computed_field`, nested models, serialization, `ConfigDict`, v1-vs-v2 naming, discriminated unions, `model_json_schema()`, `TypeAdapter`
+- [x] `logging` (never `print` in real code) — levels, `basicConfig` vs `getLogger(__name__)`, level filtering, handlers + `Formatter`, exception logging, propagation, `RotatingFileHandler`
+- [x] `argparse`; decorators (read-level); `os.getenv` — decorators taught to full depth (closures, factories, stacking, `functools.wraps`), not just read-level
 - [ ] **L2 `Day 36`:** async/await, dependency injection, testability
 
 ---
@@ -51,7 +51,13 @@
 
 ## 02 · ⭐ TRANSFORMERS `Days 4–5` — *senior-flagged core*
 
-### Day 4 — Architecture
+### Day 4 — Neural network fundamentals (short primer, required before architecture) + Architecture
+- [ ] ⭐ **What a neuron and a layer actually are** — weighted sum + bias + activation function, plain English then maths
+- [ ] **Forward pass** — how input turns into output, layer by layer
+- [ ] **Loss function** — how the model measures "how wrong was I?" (just enough to understand training talk, not every loss type)
+- [ ] ⭐ **Gradient descent** — the "walk downhill to lower the loss" intuition
+- [ ] ⭐ **Backpropagation** — the chain-rule intuition for how the error signal flows backward to update every weight (conceptual, not derived by hand)
+- [ ] Why this matters: every "the model was trained on X" / "gradients" / "loss converged" sentence you'll hear about LLMs assumes this
 - [ ] The problem before transformers: RNNs, LSTMs, and why they failed
 - [ ] ⭐ **"Attention Is All You Need"** — what changed in 2017
 - [ ] ⭐ **What attention actually is** — plain English, then maths

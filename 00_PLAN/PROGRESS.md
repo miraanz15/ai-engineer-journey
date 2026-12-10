@@ -11,7 +11,7 @@ One row per day. Fill in at 6:30pm before committing.
 | Day | Date | Topic | Hours | Drill score | Confidence | Blockers / notes |
 |---|---|---|---|---|---|---|
 | 1 | 2026-11-16 | Environment · Git L1 · Docker concept | | | | Restarted from scratch this session (local git + GitHub repo both wiped and rebuilt); documentation rewritten to full exhaustive two-layer standard (rule 4g) |
-| 2 | | Python L1 | | | | |
+| 2 | 2026-12-06 to 2026-12-10 | Python L1 | not tracked (spanned multiple sessions/days — scope grew well past a single day) | not yet run (no dedicated drill set exists for Pydantic/logging/argparse/decorators — only Day 1's Live Practice Log) | 3–4, mixed by sub-topic | Scope expanded hugely past the original 14-item checklist's expected size: Pydantic v2 alone covered 19 real sub-items (not the plan's shorter 4-item version), logging covered all 8 sub-items including RotatingFileHandler/propagation, decorators needed a full from-scratch 7-concept treatment (not "read-level" as originally scoped) because closures/stacking/decorator factories genuinely confused on first pass and needed repeated re-explanation with fresh analogies before landing. Contact Book CLI build still not started — Miraan has not yet written it. `4_drills.md` has no dedicated drill set for today's new content yet.
 | 3 | | 🔁 Review + Integration 1 + Mock #1 | | | | |
 | 4 | | ⭐ Transformers L1 — architecture | | | | |
 | 5 | | ⭐ Transformers L2 — internals & real model | | | | |

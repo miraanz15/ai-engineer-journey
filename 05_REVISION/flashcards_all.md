@@ -16,3 +16,14 @@ and comes back tomorrow.
 
 Total new cards today: **44**.
 
+---
+
+## Day 2 — Python for AI  `#01_python`
+
+**Python for AI — see full set in `01_TOPICS/01_python/6_flashcards.md` (44 cards)**
+Covers: data types, collections, control flow/functions, OOP, Pydantic v2 (full), logging (full), argparse, decorators (full), os.getenv.
+
+Total new cards today: **44**.
+
+**Cumulative total so far (Day 1 + Day 2): 88 cards.**
+

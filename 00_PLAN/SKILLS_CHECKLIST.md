@@ -2,7 +2,7 @@
 
 ⭐ = core, do not rush · 💥 = a "break it on purpose" drill exists for this
 
-**Progress:** 1 / 19 topics complete (Day 1 done)
+**Progress:** 2 / 19 topics complete (Day 1 + Day 2 done)
 
 ---
 
@@ -492,7 +492,7 @@
 
 ## Mini-projects
 - [x] D1 — My Learning Repo (pushed to my GitHub)
-- [ ] D2 — Contact Book CLI
+- [x] D2 — Contact Book CLI (`03_PROJECTS/pass1/day02_contact_book/`)
 - [ ] D4 — ⭐ Attention by hand (paper → NumPy)
 - [ ] D5 — ⭐ Inspect a real transformer's layers
 - [ ] D7 — LLM Parameter Explorer

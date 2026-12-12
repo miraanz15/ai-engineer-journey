@@ -1,0 +1,31 @@
+[
+  {
+    "name": "  Amy Smith  ",
+    "email": "AMY@TEST.COM",
+    "age": 25
+  },
+  {
+    "name": "Bob Jones",
+    "email": "bob@test.com",
+    "age": "30"
+  },
+  {
+    "name": "Bob Jones",
+    "email": "bob@test.com",
+    "age": "30"
+  },
+  {
+    "name": "Cara Lee",
+    "email": "not-an-email",
+    "age": 28
+  },
+  {
+    "name": "",
+    "email": "dan@test.com",
+    "age": 40
+  },
+  {
+    "name": "Eve Adams",
+    "age": 35
+  }
+]

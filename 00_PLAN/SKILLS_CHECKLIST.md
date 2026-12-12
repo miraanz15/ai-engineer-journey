@@ -525,7 +525,7 @@
 - [ ] D37 — Containerised stack
 
 ## Integration projects
-- [ ] D3 — Data Cleaning Tool
+- [x] D3 — Data Cleaning Tool (`03_PROJECTS/integration/day03_data_cleaning/`)
 - [ ] D11 — Smart CLI Assistant
 
 ## 🏆 Capstones

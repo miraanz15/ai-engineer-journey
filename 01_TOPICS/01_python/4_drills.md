@@ -71,6 +71,22 @@ Sixteen real bugs hit and fixed while building this, in order. Full code and ver
 | 17 | `contact.get("query")`, `args.name` inside `search_contacts` | confused the search term (`args.query`) with a non-existent `"query"` key, and with an unrelated flag (`args.name`) | `args.query.lower() in contact.get("name").lower()` |
 | 18 | *(false alarm, not a real bug)* "Miraan" appeared twice in output | caused by running `add` twice during testing — the data genuinely had two entries | checked `contacts.json`'s real contents before assuming the code was broken |
 
+### Mistakes 19–27 — building the Data Cleaning Tool (Day 3 integration project, 03_PROJECTS/integration/day03_data_cleaning/)
+
+Full code and verified output live in `3_examples.md` example 86 and `1_theory.md` §20 — this log keeps just the mistake-and-fix pairs.
+
+| # | What was typed | What's actually wrong | The fix |
+|---|---|---|---|
+| 19 | `from typing import Optional, Field` | `Field` doesn't exist in `typing` — it's a Pydantic import | `from pydantic import ..., Field` |
+| 20 | `open("path", "r")` / `open("path", "w")` | hardcoded literal string `"path"` instead of the actual `path` parameter | `open(path, "r")` / `open(path, "w")` |
+| 21 | `f.write(records, indent=2)` | `.write()` takes one string argument only, no `indent=`; `records` is a list, not a string | `json.dump(records, f, indent=2)` |
+| 22 | `json.dump(records, path, indent=2)` | passed the filename STRING instead of the open file object `f` | `json.dump(records, f, indent=2)` |
+| 23 | `clean_record()` written with `for data in raw:` | `raw` is already ONE record (the caller already loops); iterating a dict gives its KEYS, not records — `data["name"]` then crashes with `TypeError: string indices must be integers` | work directly on `raw`, no loop |
+| 24 | `if raw["email"]:` | direct indexing crashes with `KeyError` on a record with no `"email"` key at all | `if "email" in raw:` first |
+| 25 | duplicate check using `record["name"] in seen_names or record["age"] in seen_ages or ...` | matches on ANY single field — wrongly flags two DIFFERENT people as duplicates if they merely share one coincidental field (e.g. same age) | compare the WHOLE record via `json.dumps(record, sort_keys=True)` |
+| 26 | `json.dumps(record)` with no `sort_keys=True` | two logically-identical records with keys in a different order produce different strings, wrongly missed as duplicates | add `sort_keys=True` |
+| 27 | `unique_records.append(json.loads(record_string))` | unnecessary — rebuilds a dict that was already available as `record` | `unique_records.append(record)` |
+
 ---
 
 ## Drill Set — Day 2 (Pydantic, logging, argparse, decorators, os.getenv)

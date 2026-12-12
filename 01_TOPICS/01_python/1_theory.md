@@ -1044,6 +1044,73 @@ print(add(2, 3))
 **Why it matters practically:** if a module has expensive code at its top level (loading a huge file, connecting to a database) OUTSIDE any function and OUTSIDE the `if __name__` guard, that code runs EVERY time the module is imported anywhere, even for just one small function. This is why real libraries put almost nothing at the top level except `def`s and `class`es.
 **Efficiency note:** Python only runs a module's top-level code the FIRST time it's imported in a program — later imports of the same module (from any file) reuse the already-loaded module instead of re-running it.
 
+**Real tie-in — why `contacts.py`/`clean_data.py` both end with `if __name__ == "__main__": main()`:** does `argparse`'s `main()` need to run the moment the file is merely imported? No — imagine later writing automated tests for `load_contacts()` or `clean_record()`. A test file would need `from contacts import load_contacts`, which — without the guard — would immediately try to run `main()` too, calling `parser.parse_args()` with no real command-line arguments available in a test context, crashing before the test even starts. The guard is exactly what lets a script be BOTH a standalone CLI tool (when run directly) AND a safely-importable source of functions (for testing, or reuse in another script) at the same time.
+
+---
+
+## 20. Whole-record deduplication — comparing dicts via `json.dumps(record, sort_keys=True)`
+
+**Why is this needed? The real problem first.** Can two dicts be compared directly for equality, or put into a `set()` to track "have I seen this before"? A plain `==` comparison between two dicts works fine (`{"a": 1} == {"a": 1}` is `True`), but a `set()` requires its elements to be HASHABLE (recall the tuple-vs-list hashability lesson from way back), and a `dict` is NOT hashable — `set()`/`.add(some_dict)` raises `TypeError: unhashable type: 'dict'`. So tracking "which whole records have I already seen" can't use a `set()` of dicts directly.
+
+**Simple English version:** a dict can't go inside a `set()` directly, because a `set()` needs to quickly check "have I seen something EXACTLY like this before," and it does that by turning each item into a fixed number first — something a dict can't do reliably by itself. The fix is to first turn the WHOLE dict into one piece of TEXT (a string), since strings CAN go inside a `set()`. Two dicts with the exact same content, turned into text the same consistent way, always produce the IDENTICAL string — so comparing strings becomes a safe stand-in for comparing whole dicts.
+
+**Normal/technical version:** `json.dumps(record, sort_keys=True)` serializes a dict into a string, and — critically — `sort_keys=True` forces the keys into a CONSISTENT alphabetical order every time, regardless of what order they existed in the original dict. Without `sort_keys=True`, `{"name": "Eve", "age": 35}` and `{"age": 35, "name": "Eve"}` would produce two DIFFERENT strings (since `json.dumps()` normally preserves insertion order), even though they represent the EXACT same data — a real correctness bug for deduplication, where the input data's key order can't be guaranteed consistent across different sources.
+
+**The pattern — a `seen` set of record-strings, not of records themselves:**
+```python
+seen = set()
+unique_records = []
+for record in records:
+    record_string = json.dumps(record, sort_keys=True)
+    if record_string in seen:
+        continue  # exact duplicate — skip it
+    seen.add(record_string)
+    unique_records.append(record)  # keep the ORIGINAL dict, not the string
+```
+
+**Common mistake to avoid — matching on individual fields instead of the whole record:** checking `record["name"] in seen_names or record["age"] in seen_ages` (separate sets per field, combined with `or`) is WRONG for "exact duplicate" detection — it wrongly treats two completely different records as duplicates if they merely share ONE coincidental field value (e.g. two different people who happen to be the same age). "Exact duplicate" means EVERY field matches simultaneously — which is exactly what comparing the WHOLE record as one combined string achieves, and separate per-field checks do not.
+
+**Why not just re-parse the string back with `json.loads()` afterward?** No need — the original `record` dict never stopped existing; `record_string` is only a throwaway comparison key, used purely to check "have I seen this exact content before." Appending the original `record` directly (not `json.loads(record_string)`) avoids pointless extra work rebuilding something already in hand.
+
+## 21. Data Cleaning Tool — the full project logic, explained
+
+Day 3's integration project (`03_PROJECTS/integration/day03_data_cleaning/`). Every individual piece (Pydantic, `argparse`, `logging`, JSON I/O) was already taught in Day 2 — this section explains the DESIGN DECISIONS that connect them into one program.
+
+### Why does cleaning happen BEFORE validation, not after?
+
+**Simple English version:** does it matter which order these two steps happen in — fixing small mistakes first, or checking correctness first? Yes, it matters a lot. If a record's name has extra spaces around it (`"  Amy Smith  "`), and the check for "is this a real, usable name" ran FIRST, it might not even notice the spaces are a small, fixable problem — it would just see a name and move on, leaving the ugly spaces in the final saved data. By fixing the small, obviously-fixable problems FIRST (removing extra spaces, making an email lowercase), the data that actually gets checked is already in its best possible shape — so the check is only catching REAL problems, not cosmetic ones that were never going to matter.
+
+**Normal/technical version:** `clean_record(raw)` runs BEFORE `CleanRecord(**fixed)` is constructed, inside `process()`. This ordering means Pydantic's validation only ever sees the ALREADY-CLEANED version of a record — whitespace already stripped, email already lowercased. If validation ran first (on the raw, uncleaned data), a record like `{"name": "  Amy Smith  ", ...}` would still PASS validation either way (whitespace doesn't make a string invalid for a plain `str` field), but the SAVED output would then still contain the ugly, uncleaned spaces — defeating the entire purpose of a "cleaning" tool. Clean-then-validate ensures the final saved data is both CORRECTLY FORMATTED and CORRECTLY VALID.
+
+### What does `--strict` actually control, and why offer both behaviors?
+
+**Simple English version:** when a record has a real problem (like a broken email address), should the program just remove it completely from the result, or should it keep the record but put a note on it saying "this one has a problem"? Both choices are reasonable, depending on what the data is being used for — so instead of picking just ONE behavior, the tool offers BOTH, and lets whoever runs it decide. By default, it keeps broken records but marks them. If `--strict` is added when running the program, it switches to throwing broken records away completely instead.
+
+**Normal/technical version:** this is a real production pattern called **fail-open vs fail-closed**. "Fail-open" (the default here) means: when something doesn't validate, keep going anyway, don't lose data, just flag the problem (`fixed["_invalid"] = True`) — useful when you want to manually review what's wrong later, or when losing records entirely would be worse than keeping a flagged bad one. "Fail-closed" (`--strict`) means: when something doesn't validate, refuse to include it at all — useful when downstream code genuinely cannot handle ANY invalid record, and a strict guarantee ("every record in this output file is 100% valid") matters more than keeping every record.
+
+```python
+except ValidationError as e:
+    logger.info(f"Invalid record: {fixed} — {e}")
+    if strict:
+        invalid_count += 1
+        continue           # fail-closed: drop it entirely
+    fixed["_invalid"] = True
+    cleaned.append(fixed)    # fail-open: keep it, but marked
+    invalid_count += 1
+```
+
+**Interview angle:** "how would you handle invalid records in a data pipeline?" is a realistic question, and "it depends — do you need to keep every record for manual review, or do you need a guarantee that nothing downstream breaks?" is a genuinely strong answer, better than picking only one behavior without being asked.
+
+### The full flow, start to finish
+
+1. `load_records(path)` — read the messy JSON file into a plain Python list of dicts.
+2. `remove_duplicates(records)` — drop EXACT duplicate records (whole-record match, item 20 above), BEFORE any cleaning happens (so cleaning doesn't accidentally turn two previously-different records into identical ones that then get removed unexpectedly — deduplication intentionally runs on the RAW data first).
+3. `process(records, strict)` — for each remaining record: clean it (`clean_record`), then try to validate it (`CleanRecord(**fixed)`); route it to either the "kept, flagged" or "dropped" path based on `strict`.
+4. `save_records(cleaned, output_path)` — write the final list back out as pretty-printed JSON.
+5. Log a one-line summary: how many valid, how many invalid/flagged, how many total ended up saved.
+
+**Live verified counts, tying the whole flow together:** 6 raw records → 1 exact duplicate removed → 5 unique records processed → 2 pass validation cleanly (`Amy Smith`, `Bob Jones`) → 3 fail for three DIFFERENT real reasons (invalid email format, empty name, missing required field) → default mode saves all 5 (3 flagged); `--strict` mode saves only the 2 valid ones.
+
 ---
 
 ## 13. File I/O and JSON
@@ -2910,6 +2977,164 @@ default_value
 - `os.getenv("MY_SECRET_KEY", "default_value")` returns the literal fallback string `"default_value"` instead, since a default was explicitly provided.
 - **Interview angle, tied directly to the logging lesson:** a common real pattern is `log_level = os.getenv("LOG_LEVEL", "WARNING")`, then `logger.setLevel(log_level)` — the SAME code runs differently in development vs production, controlled by an environment variable set differently per environment, without ever changing the code itself.
 - **Tie to ScreenerAI and real projects:** real apps keep secrets in a `.env` file (never committed to Git — listed in `.gitignore`), loaded into the environment at startup using the `python-dotenv` package's `load_dotenv()` function, so `os.getenv("OPENAI_API_KEY")` works locally exactly the same way it would in production, where the real environment variable is set directly on the server instead of from a file.
+
+---
+
+## 19. Build — Contact Book CLI (Day 2's project)
+
+**What this build combines:** everything from items 12–18 in one real program — `argparse` (command dispatch), Pydantic (`Contact` model validation), JSON file I/O (persistence), `logging` (recording actions), `os.getenv` (configurable file path). Saved at `03_PROJECTS/pass1/day02_contact_book/contacts.py`.
+
+**Final working code:**
+```python
+import argparse
+import json
+import logging
+import os
+from pydantic import BaseModel, EmailStr, ValidationError
+from typing import Optional
+
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.DEBUG)
+
+stream_handler = logging.StreamHandler()
+stream_handler.setLevel(logging.INFO)
+
+formatter = logging.Formatter("%(asctime)s %(filename)s %(name)s %(levelname)s %(lineno)s %(message)s")
+stream_handler.setFormatter(formatter)
+logger.addHandler(stream_handler)
+
+class Contact(BaseModel):
+    name: str
+    phone: str
+    email: Optional[EmailStr] = None
+
+CONTACTS_FILE = os.getenv("CONTACTS_FILE", "contacts.json")
+
+def load_contacts():
+    try:
+        with open(CONTACTS_FILE, "r") as f:
+            contacts = f.read()
+        return json.loads(contacts)
+    except FileNotFoundError:
+        return []
+
+def save_contacts(contacts):
+    with open(CONTACTS_FILE, "w") as f:
+        json.dump(contacts, f)
+
+def add_contact(args):
+    try:
+        new_contact = Contact(name=args.name, phone=args.phone, email=args.email)
+    except ValidationError as e:
+        print(f"Error: {e}")
+        return
+    contacts = load_contacts()
+    contacts.append(new_contact.model_dump())
+    save_contacts(contacts)
+    logger.info("Contact saved")
+    print("Contact saved")
+
+def list_contacts(args):
+    contacts = load_contacts()
+    if contacts:
+        for contact in contacts:
+            print(contact)
+    else:
+        print("No contacts found")
+
+def delete_contact(args):
+    contacts = load_contacts()
+    new_contacts = []
+    for contact in contacts:
+        if contact.get("name") == args.name:
+            logger.info(f"Contact {args.name} deleted")
+            print(f"Contact {args.name} deleted")
+            continue
+        new_contacts.append(contact)
+    if len(contacts) == len(new_contacts):
+        print("Not found")
+    save_contacts(new_contacts)
+
+def search_contacts(args):
+    contacts = load_contacts()
+    queried_contacts = []
+    for contact in contacts:
+        if args.query.lower() in contact.get("name").lower():
+            queried_contacts.append(contact)
+    if queried_contacts:
+        for contact in queried_contacts:
+            print(contact)
+    else:
+        print("Not found")
+
+def main():
+    parser = argparse.ArgumentParser(prog="ContactBook", description="A simple contact book CLI")
+    parser.add_argument("action", choices=["add", "list", "delete", "search"])
+    parser.add_argument("--name")
+    parser.add_argument("--phone")
+    parser.add_argument("--email")
+    parser.add_argument("--query")
+    args = parser.parse_args()
+
+    if args.action == "add":
+        add_contact(args)
+    elif args.action == "list":
+        list_contacts(args)
+    elif args.action == "delete":
+        delete_contact(args)
+    elif args.action == "search":
+        search_contacts(args)
+
+if __name__ == "__main__":
+    main()
+```
+
+**Live verified run — real output:**
+```
+$ python3 contacts.py add --name Miraan --phone 9876543210 --email miraan@test.com
+Contact saved
+
+$ python3 contacts.py add --name Amy --phone 1234567890
+Contact saved
+
+$ python3 contacts.py list
+{'name': 'Miraan', 'phone': '9876543210', 'email': 'miraan@test.com'}
+{'name': 'Amy', 'phone': '1234567890', 'email': None}
+
+$ python3 contacts.py search --query mir
+{'name': 'Miraan', 'phone': '9876543210', 'email': 'miraan@test.com'}
+
+$ python3 contacts.py delete --name Amy
+Contact Amy deleted
+
+$ python3 contacts.py list
+{'name': 'Miraan', 'phone': '9876543210', 'email': 'miraan@test.com'}
+
+$ python3 contacts.py add --name Bad --phone 123 --email "not-an-email"
+Error: 1 validation error for Contact
+email
+  value is not a valid email address: An email address must have an @-sign. [type=value_error, input_value='not-an-email', input_type=str]
+```
+All 7 "done when" test cases pass: add/list/search/delete work correctly, and the invalid email is cleanly rejected with no crash.
+
+**Live Practice Log — every real bug hit and fixed while building this, in order (genuinely good interview material — these are exactly the kind of real mistakes an interviewer might probe):**
+
+1. **`def Contact(BaseModel):` instead of `class Contact(BaseModel):`** — used the wrong keyword entirely; `def` defines a function, not a class, so this had nothing to do with Pydantic inheritance at all. Fix: `class`.
+2. **Logger built but never attached** — `stream_handler` was configured with a formatter but `logger.addHandler(stream_handler)` was never called, so the logger had zero real handlers (would have silently fallen back to Python's "handler of last resort," ignoring the custom format).
+3. **`%(fileno)s` in the `Formatter` string** — not a real `LogRecord` attribute (the real one is `%(lineno)d`, line NUMBER). This specific bug would only surface as a `KeyError` the moment logging actually ran, not when the code was written — a reminder that `Formatter` strings aren't validated until used.
+4. **`os.getenv` naming confusion** — mixed up three different things sharing a similar name: the environment-variable-name STRING (`"CONTACTS_FILE"`), the DEFAULT value (`"contacts.json"`), and the Python VARIABLE name (`CONTACTS_FILE`) storing the result — all independent, related only by convention/readability.
+5. **`CONTACTS_FILE.json.loads()`** — treating a plain filename STRING as if it had a `.json` attribute; strings don't. Needed to actually `open()` the file first.
+6. **Hardcoded `"contacts.json"` instead of using the `CONTACTS_FILE` variable** — defeated the whole purpose of making the path configurable via `os.getenv`.
+7. **No `FileNotFoundError` handling** — `open()` on a nonexistent file crashes immediately; needed `try`/`except FileNotFoundError: return []` for the very first run, before any file exists.
+8. **`json.load()` vs `json.loads()` confusion, both directions** — tried `contacts.json.load()` (string has no `.json` attribute), then `json.load(contacts)` (passing a STRING to the function that wants a FILE OBJECT). `json.load(file_obj)` reads directly from an open file; `json.loads(text_string)` parses an already-read string — never mix the two.
+9. **`json.dump()` vs `json.dumps()` confusion** — tried `json.dump(contacts)` (missing the required file argument), then `data = json.dump(contacts, f); f.write(data)` (combining both functions — `dump()` already writes directly and returns `None`; `dumps()` returns a string that still needs `f.write()`). Had to commit to ONE complete pattern, not mix pieces of both.
+10. **`json.dump(contacts, CONTACTS_FILE)`** — passed the filename STRING as the "file" argument instead of the actual open file object `f`; only `f` (returned by `open()`) has real write capability.
+11. **`json.model_dump(new_contact)`** — tried calling `model_dump` as if it were a function living in the `json` module; it's actually a METHOD that belongs to the Pydantic model INSTANCE itself (`new_contact.model_dump()`), same pattern as `logger.info(...)` being called ON `logger`.
+12. **`contact.name` on a plain dict** — `load_contacts()` returns plain dicts (from JSON), not `Contact` objects; dict values need `dict["key"]`/`.get("key")` access, not dot-attribute access, which only works on real class instances.
+13. **`new_contacts = {}` instead of `[]`** — used a dict instead of a list to collect kept contacts, which would have broken the later `.append()` call (`AttributeError: 'dict' object has no attribute 'append'`).
+14. **`.toLower()` and `.contains()`** — both are JavaScript/Java method-naming conventions, not real Python. Python's equivalents are `.lower()` (no "To", lowercase l) and the `in` keyword (`substring in string`), not a `.contains()` method — Python strings have no such method at all.
+15. **Searching the wrong field (`contact.get("query")` and `args.name` inside `search_contacts`)** — confused the search TERM (`args.query`, what the user typed) with a non-existent `"query"` key on the contact, and with `args.name` (a different flag entirely, meant for `add`/`delete`).
+16. **A false alarm, not a real bug:** "Miraan" appeared twice in `list`/`search` output — looked like a duplication bug, but was actually caused by running the `add` command twice during testing, so the JSON file genuinely had two separate entries. **Real lesson:** before assuming code is broken, check whether the DATA itself explains the behavior (e.g. `cat contacts.json`) — don't chase a bug that doesn't exist.
 
 ---
 

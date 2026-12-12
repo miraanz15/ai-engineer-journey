@@ -121,3 +121,17 @@ Simple answer: a hardcoded secret in a `.py` file ends up in Git history, visibl
 Deeper answer: `os.getenv(key, default)` reads from the OS environment safely (never crashes, unlike `os.environ[key]`), letting the exact same code behave differently per environment (dev vs prod) without any code change. Real secrets typically live in a `.env` file excluded via `.gitignore`, loaded at startup with `python-dotenv`'s `load_dotenv()`.
 What they're really testing: security hygiene habits — a direct, practical concern for any real deployed project (like ScreenerAI).
 Likely follow-up: "how would you make the logging level configurable per environment?" — `os.getenv("LOG_LEVEL", "WARNING")`, feeding directly into `logger.setLevel(...)`.
+
+### Integration project — Data Cleaning Tool
+
+**Q19. How would you handle invalid records when cleaning a dataset — drop them, or keep them?**
+Simple answer: it depends on what the data is used for afterward, so a real tool often supports BOTH, with a flag to choose.
+Deeper answer: this is the "fail-open vs fail-closed" pattern. Fail-open (keep invalid records, but flag them, e.g. `record["_invalid"] = True`) preserves every record for later manual review — good when losing data entirely is worse than keeping a flagged bad record. Fail-closed (drop invalid records entirely, e.g. behind a `--strict` CLI flag) guarantees every record in the output is 100% valid — good when downstream code genuinely cannot handle any invalid record at all.
+What they're really testing: whether you think about data pipelines as having real consequences downstream, not just "does the code run without crashing."
+Likely follow-up: "how would you let the caller choose between the two?" — an `argparse` boolean flag (`action="store_true"`), checked inside the same `except ValidationError:` block that already catches the failure.
+
+**Q20. Why clean a record (strip whitespace, fix casing) BEFORE validating it, not after?**
+Simple answer: fixing small, obviously-correctable problems first means the validation check only has to catch REAL problems, not cosmetic ones.
+Deeper answer: if validation ran first on raw, uncleaned data, a field like `"  Amy Smith  "` would likely still PASS validation (extra whitespace doesn't make a string invalid), but the final SAVED output would still contain the ugly uncleaned data — defeating the purpose of a cleaning tool. Clean-then-validate ensures the saved result is both correctly FORMATTED and correctly VALID, in that order.
+What they're really testing: whether you think about the actual end state of the data, not just whether each individual check "passes."
+Likely follow-up: "how do you detect exact duplicate records fairly, without a plain Python dict (which isn't hashable) going into a set?" — convert each whole record into a comparable string via `json.dumps(record, sort_keys=True)`, and track those strings in a `set()` instead of the dicts themselves; `sort_keys=True` ensures two logically-identical records always produce the identical string regardless of original key order.

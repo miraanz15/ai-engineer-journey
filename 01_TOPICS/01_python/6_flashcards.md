@@ -165,3 +165,19 @@ A: `os.getenv` never crashes — returns `default` (or `None`) if missing. `os.e
 
 **Q: Why keep secrets in environment variables instead of hardcoding them in `.py` files?**
 A: Hardcoded secrets end up in Git history, readable by anyone with repo access, forever. Environment variables (often loaded from a `.env` file excluded via `.gitignore`) keep secrets outside the codebase.
+
+## Integration project — Data Cleaning Tool
+
+**Q: Fail-open vs fail-closed, for handling invalid records?**
+A: Fail-open = keep invalid records but flag them (don't lose data). Fail-closed = drop invalid records entirely (guarantee every output record is valid). A real tool often supports both, via a flag like `--strict`.
+
+**Q: Why clean a record (strip whitespace, fix casing) BEFORE validating it, not after?**
+A: Validation alone wouldn't catch cosmetic problems like extra whitespace — the record would still pass, but the SAVED output would stay messy. Clean-then-validate ensures the final data is both correctly formatted and correctly valid.
+
+**Q: How do you detect exact duplicate dicts, given a plain dict can't go into a `set()`?**
+A: Convert each whole record to a comparable string via `json.dumps(record, sort_keys=True)`, and track those strings in a `set()` instead of the dicts themselves. `sort_keys=True` ensures identical content always produces an identical string, regardless of original key order.
+
+**Q: Why is matching duplicates on ONE field (like `record["age"] in seen_ages`) wrong?**
+A: It wrongly flags two completely different records as duplicates if they merely share one coincidental field value. "Exact duplicate" means EVERY field matches simultaneously — comparing the whole record as one string achieves this; separate per-field checks do not.
+
+A: Hardcoded secrets end up in Git history, readable by anyone with repo access, forever. Environment variables (often loaded from a `.env` file excluded via `.gitignore`) keep secrets outside the codebase.
